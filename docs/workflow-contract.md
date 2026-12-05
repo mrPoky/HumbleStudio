@@ -6,10 +6,10 @@ enough to deserve enforcement, not just memory.
 ## Shared Contract
 
 - HumbleStudio adopts Jan Pokorny's canonical repository development contract in
-  `/Users/janpokorny/Coding/personal/apps/HumbleControl/Docs/repo-development-contract.md`.
+  `~/Coding/personal/apps/HumbleControl/Docs/repo-development-contract.md`.
 - The machine-readable local contract lives in `Config/repo-contract.json`.
 - The shared validator and doctor logic remain owned by HumbleControl in
-  `/Users/janpokorny/Coding/personal/apps/HumbleControl/Scripts/`.
+  `~/Coding/personal/apps/HumbleControl/Scripts/`.
 - If a rule should apply across multiple repositories, prefer changing the
   HumbleControl-owned contract or validator instead of silently forking policy
   here.
@@ -44,21 +44,12 @@ enough to deserve enforcement, not just memory.
 - Prefer squash merge into `main`.
 - Delete merged local topic branches after promotion.
 
-## Worktree Lanes
+## Worktrees
 
-- The canonical HumbleStudio lane root is
-  `/Users/janpokorny/Coding/personal/worktrees/HumbleStudio`.
-- Lane inventory and claims live in `.humble/coordination/lanes.json`.
-- `lane-0` through `lane-2` are the fixed implementation lanes.
-- `python3 Scripts/start_ticket_lane.py --path <scope>` is the supported repo-local
-  entrypoint for claiming the next ready ticket into a lane.
-- `python3 Scripts/manage_humble_lanes.py list` exposes the underlying lane registry,
-  and `claim` / `release` are explicit write operations rather than hidden side effects.
-- The root checkout at
-  `/Users/janpokorny/Coding/personal/apps/HumbleStudio` is reserved as the main
-  catalog checkout and should remain on a clean `main` whenever practical.
-- If a slice started before a lane was prepared, document that explicitly in the
-  ticket or final report instead of pretending lane workflow existed earlier.
+- Use a short-lived topic branch from current `main`, either in the main checkout or in a worktree.
+- If using a worktree, place it under `~/Coding/personal/worktrees/HumbleStudio/<branch-slug>` and remove it after merge.
+- Delete the merged topic branch after promotion.
+- Legacy lane-management scripts and `.humble/coordination/lanes.json` remain for compatibility, but are not part of the active workflow.
 
 ## Ticket Workflow
 
@@ -79,7 +70,7 @@ enough to deserve enforcement, not just memory.
 
 - Repo-owned directional status truth lives in `.humble/status/current.json`.
 - `python3 Scripts/humble_status.py` is the supported read-only way to combine
-  that repo truth with live git, ticket, lane, and worktree state.
+  that repo truth with live git, ticket, and worktree state.
 - `python3 Scripts/render_humble_status.py` is the supported human-readable summary
   and Mermaid renderer for the same repo-owned status truth.
 - The script is an observability surface, not a source of derived policy.

@@ -25,21 +25,6 @@
       "prefer_fast_promotion_after_green": true,
       "delete_merged_topic_branches": true
     },
-    "worktree_lanes": {
-      "enabled": true,
-      "root": "/Users/janpokorny/Coding/personal/worktrees/HumbleStudio",
-      "lanes": [
-        "lane-0",
-        "lane-1",
-        "lane-2"
-      ],
-      "reserved_main_checkout": true,
-      "parking_branches": {
-        "lane-0": "parking/lane-0",
-        "lane-1": "parking/lane-1",
-        "lane-2": "parking/lane-2"
-      }
-    },
     "branch_protection_policy": {
       "default_branch": "main",
       "required_status_checks": {

@@ -2,9 +2,9 @@
 
 These repo-local rules adopt Jan Pokorny's canonical repository development
 contract from
-`/Users/janpokorny/Coding/personal/apps/HumbleControl/Docs/repo-development-contract.md`
+`~/Coding/personal/apps/HumbleControl/Docs/repo-development-contract.md`
 and the portfolio git workflow from
-`/Users/janpokorny/Coding/personal/apps/HumbleControl/Docs/global-rules/portfolio_git_workflow.md`.
+`~/Coding/personal/apps/HumbleControl/Docs/global-rules/portfolio_git_workflow.md`.
 
 If a future rule should apply across multiple repositories, update the
 HumbleControl-owned canonical contract instead of silently forking policy here.
@@ -19,7 +19,7 @@ HumbleControl-owned canonical contract instead of silently forking policy here.
 - Repo-native ticket store: `.humble/tickets`
 - Repo status surface: `.humble/status/current.json`
 - Ticket id allocator: `Scripts/allocate_humble_ticket_id.py`
-- Lane manager entrypoints: `Scripts/manage_humble_lanes.py`, `Scripts/start_ticket_lane.py`
+- Legacy lane-management entrypoints retained for compatibility: `Scripts/manage_humble_lanes.py`, `Scripts/start_ticket_lane.py`
 - Ticket board renderer: `Scripts/render_humble_tickets.py`
 - Repo status renderer: `Scripts/humble_status.py`
 - Status summary renderer: `Scripts/render_humble_status.py`
@@ -61,18 +61,11 @@ Before editing files:
 - Prefer squash merge into `main`.
 - Delete merged local topic branches after promotion.
 
-## Worktree Lanes
+## Worktrees
 
-- HumbleStudio uses fixed lane worktrees rooted at
-  `/Users/janpokorny/Coding/personal/worktrees/HumbleStudio`.
-- The reserved root checkout in `/Users/janpokorny/Coding/personal/apps/HumbleStudio`
-  should stay a clean catalog-style checkout on `main` whenever practical.
-- Active implementation slices should prefer `lane-0` through `lane-2` when the
-  lane workflow is available and prepared for the task.
-- Lane state lives in `.humble/coordination/lanes.json`.
-- Use `python3 Scripts/start_ticket_lane.py --path <scope>` when preparing the next explicit lane-backed slice.
-- If work starts before a lane is prepared, say so explicitly instead of
-  pretending lane discipline was followed.
+- Use a short-lived topic branch from the latest `main`, either in the main checkout or in a worktree.
+- If using a worktree, place it under `~/Coding/personal/worktrees/HumbleStudio/<branch-slug>`; remove it after merge.
+- Delete the merged topic branch after promotion.
 
 ## Dirty Worktree Protocol
 

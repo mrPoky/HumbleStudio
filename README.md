@@ -46,7 +46,7 @@ Hosted niceties included:
 - offers repo-aware one-click loading for a small catalog of known supported apps
 - serves `http://127.0.0.1:8765/api/supported-apps/humble-sudoku/export` as a safe localhost-only bridge to the local HumbleSudoku export
 - serves `http://127.0.0.1:8765/api/supported-apps/humble-control/export` as a read-only bridge to the local HumbleControl design contract
-- the native macOS Sources menu can load HumbleSudoku from `/Users/janpokorny/Coding/personal/apps/HumbleSudoku/.humble/HumbleSudoku.humblebundle`, generating that bundle with the HumbleSudoku export script when it is missing
+- the native macOS Sources menu can load HumbleSudoku from `~/Coding/personal/apps/HumbleSudoku/.humble/HumbleSudoku.humblebundle`, generating that bundle with the HumbleSudoku export script when it is missing
 - exposes `http://127.0.0.1:8765/api/connections/humble-control` as a read-only connection manifest for HumbleControl
 - exposes `http://127.0.0.1:8765/api/connections/humble-control/prepare-edit` as a no-write prepare-edit contract for HumbleControl proposal/session surfaces
 - supports URL bootstrap via `?bundle=https://...` or `?config=https://...`
@@ -226,14 +226,14 @@ HumbleStudio is part of the HumblePlatform toolchain alongside:
 HumbleStudio now adopts Jan Pokorny's canonical repository development contract.
 
 Primary local workflow surfaces:
-- [AGENTS.md](/Users/janpokorny/Coding/personal/apps/HumbleStudio/AGENTS.md)
-- [docs/workflow-contract.md](/Users/janpokorny/Coding/personal/apps/HumbleStudio/docs/workflow-contract.md)
-- [Config/repo-contract.json](/Users/janpokorny/Coding/personal/apps/HumbleStudio/Config/repo-contract.json)
+- [AGENTS.md](AGENTS.md)
+- [docs/workflow-contract.md](docs/workflow-contract.md)
+- [Config/repo-contract.json](Config/repo-contract.json)
 - `.humble/tickets/` for repo-native HS tickets
 - `.humble/status/current.json` for repo-owned status truth
 - `python3 Scripts/allocate_humble_ticket_id.py` for the next free HS ticket id
-- `python3 Scripts/start_ticket_lane.py --path <scope>` to prepare the next ticketed lane slice
-- `python3 Scripts/render_humble_tickets.py` for a compact ticket and lane board
+- Use short-lived topic branches from current `main`; worktrees are optional.
+- `python3 Scripts/render_humble_tickets.py` for a compact ticket board
 - `python3 Scripts/humble_status.py` for repo-owned status plus live git/worktree context
 - `python3 Scripts/render_humble_status.py` for a reader-friendly status summary or Mermaid view
 
@@ -245,8 +245,9 @@ Local contract validation commands:
 - `bash Scripts/run_local_checks.sh --workflow-only`
 - GitHub automation mirrors the same onboarding slice in `.github/workflows/repo-contract.yml`
 
-Worktree lanes:
-- the reserved root checkout should stay a clean `main` checkout whenever practical
-- active implementation work should prefer `/Users/janpokorny/Coding/personal/worktrees/HumbleStudio/lane-1` through `lane-4`
-- lane metadata lives in `.humble/coordination/lanes.json`
+## Worktrees
+
+- Use a short-lived topic branch from current `main`, in the main checkout or an optional worktree.
+- If using a worktree, place it under `~/Coding/personal/worktrees/HumbleStudio/<branch-slug>` and remove it after merge.
+- Delete the merged topic branch after promotion.
 - proposal artifacts can optionally link back to HS tickets via `HS-####` ids in `docs/change-proposals/*.md`

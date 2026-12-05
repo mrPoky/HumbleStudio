@@ -4,7 +4,7 @@
   "lanes": [
     {
       "id": "lane-0",
-      "worktree_path": "/Users/janpokorny/Coding/personal/worktrees/HumbleStudio/lane-0",
+      "worktree_path": "~/Coding/personal/worktrees/HumbleStudio/lane-0",
       "state": "free",
       "ticket": null,
       "branch": null,
