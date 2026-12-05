@@ -19,9 +19,9 @@ from urllib.parse import parse_qs, quote, unquote, urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PERSONAL_APPS_ROOT = Path("/Users/janpokorny/Coding/personal/apps")
-DEFAULT_HUMBLESUDOKU_REPO = Path("/Users/janpokorny/Coding/personal/apps/HumbleSudoku")
-DEFAULT_HUMBLECONTROL_REPO = Path("/Users/janpokorny/Coding/personal/apps/HumbleControl")
+DEFAULT_PERSONAL_APPS_ROOT = Path.home() / 'Coding/personal/apps'
+DEFAULT_HUMBLESUDOKU_REPO = Path.home() / 'Coding/personal/apps/HumbleSudoku'
+DEFAULT_HUMBLECONTROL_REPO = Path.home() / 'Coding/personal/apps/HumbleControl'
 DEFAULT_HUMBLECONTROL_URL = "http://127.0.0.1:3000"
 LOCAL_EXPORT_HEADER = "X-HumbleStudio-Local-Export"
 CONNECTION_MANIFEST_SCHEMA = "humble.studio.connections.v1"

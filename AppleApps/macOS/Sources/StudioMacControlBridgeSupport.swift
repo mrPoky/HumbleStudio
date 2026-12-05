@@ -456,12 +456,17 @@ enum StudioControlBridgeRepoProbe {
     private static func repoRootURL() -> URL? {
         let fileManager = FileManager.default
         let home = fileManager.homeDirectoryForCurrentUser
-        let seeds = [
+        var seeds = [
             URL(fileURLWithPath: fileManager.currentDirectoryPath, isDirectory: true),
             URL(fileURLWithPath: #filePath),
-            home.appendingPathComponent("Coding/personal/apps/HumbleStudio", isDirectory: true),
-            home.appendingPathComponent("Coding/personal/worktrees/HumbleStudio/lane-1", isDirectory: true)
+            home.appendingPathComponent("Coding/personal/apps/HumbleStudio", isDirectory: true)
         ]
+        let worktreeRoot = home.appendingPathComponent("Coding/personal/worktrees/HumbleStudio", isDirectory: true)
+        let worktreeCandidates = (try? fileManager.contentsOfDirectory(
+            at: worktreeRoot,
+            includingPropertiesForKeys: [.isDirectoryKey]
+        )) ?? []
+        seeds.append(contentsOf: worktreeCandidates)
 
         for seed in seeds {
             if let root = firstHumbleAncestor(from: seed) {

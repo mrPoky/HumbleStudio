@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HUMBLECONTROL_SCRIPT = Path("/Users/janpokorny/Coding/personal/apps/HumbleControl/Scripts/humble_repo_doctor.py")
+HUMBLECONTROL_SCRIPT = Path.home() / 'Coding/personal/apps/HumbleControl/Scripts/humble_repo_doctor.py'
 
 
 def main(argv: list[str] | None = None) -> int:

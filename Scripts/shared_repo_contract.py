@@ -43,7 +43,6 @@ def normalize_config(config: dict[str, Any]) -> dict[str, Any]:
 def validate_metadata(config: dict[str, Any]) -> list[CheckResult]:
     workflow = config.get("workflow", {})
     branch_hygiene = workflow.get("branch_hygiene", {})
-    worktree_lanes = workflow.get("worktree_lanes", {})
     locale_policy = config.get("locale_policy", {})
 
     return [
@@ -106,31 +105,6 @@ def validate_metadata(config: dict[str, Any]) -> list[CheckResult]:
             "workflow.delete_merged_topic_branches",
             "passed" if branch_hygiene.get("delete_merged_topic_branches") is True else "failed",
             "merged topic branches must be deleted" if branch_hygiene.get("delete_merged_topic_branches") is True else "set workflow.branch_hygiene.delete_merged_topic_branches=true",
-        ),
-        CheckResult(
-            "workflow.worktree_lanes",
-            "passed" if isinstance(worktree_lanes, dict) and bool(worktree_lanes) else "failed",
-            "worktree lane policy declared" if worktree_lanes else "declare workflow.worktree_lanes",
-        ),
-        CheckResult(
-            "workflow.worktree_lanes_enabled",
-            "passed" if worktree_lanes.get("enabled") is True else "failed",
-            "worktree lanes enabled" if worktree_lanes.get("enabled") is True else "set workflow.worktree_lanes.enabled=true",
-        ),
-        CheckResult(
-            "workflow.worktree_fixed_lanes",
-            "passed" if worktree_lanes.get("lanes") == ["lane-0", "lane-1", "lane-2"] else "failed",
-            "three fixed lanes declared" if worktree_lanes.get("lanes") == ["lane-0", "lane-1", "lane-2"] else "set workflow.worktree_lanes.lanes to lane-0 through lane-2",
-        ),
-        CheckResult(
-            "workflow.worktree_lanes_root",
-            "passed" if worktree_lanes.get("root") else "failed",
-            worktree_lanes.get("root") or "declare workflow.worktree_lanes.root",
-        ),
-        CheckResult(
-            "workflow.reserved_main_checkout",
-            "passed" if worktree_lanes.get("reserved_main_checkout") is True else "failed",
-            "main checkout reserved" if worktree_lanes.get("reserved_main_checkout") is True else "set workflow.worktree_lanes.reserved_main_checkout=true",
         ),
     ]
 

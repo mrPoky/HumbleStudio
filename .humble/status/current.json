@@ -38,7 +38,7 @@
       "summary": "Validated the repo-native HS ticket surface with 91 tickets after adding HS-0093."
     },
     {
-      "command": "test -f /Users/janpokorny/Coding/personal/apps/HumbleSudoku/.humble/HumbleSudoku.humblebundle && test -f /Users/janpokorny/Coding/personal/apps/HumbleSudoku/Scripts/generate_humble_studio_config.py",
+      "command": "test -f ~/Coding/personal/apps/HumbleSudoku/.humble/HumbleSudoku.humblebundle && test -f ~/Coding/personal/apps/HumbleSudoku/Scripts/generate_humble_studio_config.py",
       "status": "passed",
       "summary": "The configured local HumbleSudoku bundle and allowlisted export script both exist for the native local-first supported-app resolver."
     },
@@ -80,12 +80,12 @@
     {
       "command": "python3 Scripts/render_humble_tickets.py --limit 5",
       "status": "passed",
-      "summary": "The repo-native ticket board renders HS tickets together with lane occupancy from local repo truth."
+      "summary": "The repo-native ticket board renders HS tickets from local repo truth."
     },
     {
       "command": "python3 Scripts/humble_status.py",
       "status": "passed",
-      "summary": "The repo-native status surface renders current git, ticket, worktree, and lane context on top of `.humble/status/current.json`."
+      "summary": "The repo-native status surface renders current git, ticket, and worktree context on top of `.humble/status/current.json`."
     },
     {
       "command": "python3 Scripts/render_humble_status.py",
